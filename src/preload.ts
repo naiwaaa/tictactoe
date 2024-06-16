@@ -1,30 +1,22 @@
-import { ipcRenderer } from "electron";
+import { contextBridge, IpcRenderer, ipcRenderer } from "electron";
 
-const { contextBridge } = require("electron");
-
-contextBridge.exposeInMainWorld("electronAPI", {
-  onCreateNewGame: (callback: () => void) =>
-    ipcRenderer.on("new-game", () => {
+const electronApiHandler = {
+  onRefreshGame: (callback: () => void): IpcRenderer =>
+    ipcRenderer.on("refresh-game", () => {
       callback();
     }),
 
-  onCancelCurrentGame: (callback: () => void) =>
-    ipcRenderer.on("cancel-game", () => {
-      callback();
-    }),
-
-  onRestartCurrentGame: (callback: () => void) =>
-    ipcRenderer.on("restart-game", () => {
-      callback();
-    }),
-
-  onOpenLeaderboard: (callback: () => void) =>
+  onOpenLeaderboard: (callback: () => void): IpcRenderer =>
     ipcRenderer.on("open-leaderboard", () => {
       callback();
     }),
 
-  onReplaySavedGames: (callback: () => void) =>
+  onReplaySavedGames: (callback: () => void): IpcRenderer =>
     ipcRenderer.on("replay", () => {
       callback();
     }),
-});
+};
+
+contextBridge.exposeInMainWorld("electronApi", electronApiHandler);
+
+export type ElectronApiHandler = typeof electronApiHandler;

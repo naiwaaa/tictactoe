@@ -1,6 +1,5 @@
 import { Menu, MenuItem, MenuItemConstructorOptions } from "electron";
 import {
-  cancelCurrentGame,
   createNewGame,
   openLeaderboard,
   replaySavedGames,
@@ -19,16 +18,6 @@ const menuItems: MenuItemConstructorOptions[] = [
         accelerator: "Ctrl+N",
         click: (_, window): void => {
           createNewGame(window);
-        },
-      },
-      {
-        type: "separator",
-      },
-      {
-        label: "&Cancel current game",
-        accelerator: "Ctrl+C",
-        click: (_, window): void => {
-          cancelCurrentGame(window);
         },
       },
       {
