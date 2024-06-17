@@ -17,6 +17,21 @@ const electronApiHandler = {
     }),
 };
 
+const dbApiHander = {
+  fetchLeaderboard: (): Promise<Leaderboard> =>
+    ipcRenderer.invoke("fetch-leaderboard") as Promise<Leaderboard>,
+  fetchSavedGames: (): Promise<SavedGame[]> =>
+    ipcRenderer.invoke("fetch-saved-games") as Promise<SavedGame[]>,
+  updateLeaderboard: (player: string, type: "win" | "draw" | "loss"): void => {
+    ipcRenderer.send("update-leaderboard", player, type);
+  },
+  saveGame: (game: Omit<SavedGame, "id">): void => {
+    ipcRenderer.send("save-game", game);
+  },
+};
+
 contextBridge.exposeInMainWorld("electronApi", electronApiHandler);
+contextBridge.exposeInMainWorld("dbApi", dbApiHander);
 
 export type ElectronApiHandler = typeof electronApiHandler;
+export type DatabaseApiHandler = typeof dbApiHander;

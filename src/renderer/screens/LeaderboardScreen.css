@@ -1,0 +1,46 @@
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-row {
+  display: flex;
+  flex-wrap: nowrap;
+  width: fit-content;
+
+  & div:first-child {
+    width: 8rem;
+  }
+
+  & div {
+    flex-shrink: 0;
+    border-right: 1px solid;
+    padding: 0.5rem;
+    width: 5rem;
+  }
+
+  &:hover {
+    background-color: rgba(130, 130, 130, 0.2);
+  }
+}
+
+.leaderboard-header {
+  border-bottom: 1px solid;
+  font-weight: bold;
+}
+
+.leaderboard-row-player {
+  padding: 0 0.25rem;
+}
+
+.leaderboard-row-wins {
+  text-align: center;
+}
+
+.leaderboard-row-draws {
+  text-align: center;
+}
+
+.leaderboard-row-losses {
+  text-align: center;
+}

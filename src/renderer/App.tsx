@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { GameScreen } from "./screens/GameScreen";
+import { LeaderboardScreen } from "./screens/LeaderboardScreen";
 
 export const App = (): React.ReactNode => {
   const location = useLocation();
@@ -33,7 +34,7 @@ export const App = (): React.ReactNode => {
         />
         <Route
           path="/leaderboard"
-          element={<div>Leaderboard</div>}
+          element={<LeaderboardScreen />}
         />
         <Route
           path="/replay"
