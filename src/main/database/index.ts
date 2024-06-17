@@ -1,4 +1,5 @@
 import Database from "better-sqlite3";
+import { LeaderRecord, Leaderboard, SavedGame } from "../../types";
 
 export const db = new Database("./tictactoe.db");
 
@@ -11,13 +12,15 @@ try {
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       player1     TEXT NOT NULL,
       player2     TEXT NOT NULL,
+      xIsFirst    INTEGER NOT NULL,
+      result      INTEGER NOT NULL,
       moves       TEXT NOT NULL,
-      timestamp   TEXT NOT NULL
+      timestamp   INTEGER NOT NULL
     );
     CREATE TABLE leaderboard (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       player      TEXT NOT NULL UNIQUE,
-      nWins       TEXT NOT NULL,
+      nWins       INTEGER NOT NULL,
       nDraws      INTEGER NOT NULL,
       nLosses     INTEGER NOT NULL
     );`
@@ -62,7 +65,15 @@ export const fetchSavedGames = (): SavedGame[] => {
 };
 
 export const saveGame = (game: Omit<SavedGame, "id">): void => {
+  const { player1, player2, xIsFirst, result, moves, timestamp } = game;
   db.prepare(
-    "INSERT INTO games (player1, player2, moves, timestamp) VALUES (@player1, @player2, @moves, @timestamp)"
-  ).run(game);
+    "INSERT INTO games (player1, player2, xIsFirst, result, moves, timestamp) VALUES (@player1, @player2, @xIsFirst, @result, @moves, @timestamp)"
+  ).run({
+    player1,
+    player2,
+    xIsFirst: +xIsFirst,
+    result,
+    moves: JSON.stringify(moves),
+    timestamp,
+  });
 };

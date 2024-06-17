@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, Menu } from "electron";
+import { SavedGame } from "../types";
 import {
   fetchLeaderboard,
   fetchSavedGames,
@@ -22,10 +23,10 @@ const createWindow = (): void => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     maxHeight: 600,
-    maxWidth: 800,
+    maxWidth: 600,
     height: 600,
-    width: 800,
-    minWidth: 800,
+    width: 600,
+    minWidth: 600,
     minHeight: 600,
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,

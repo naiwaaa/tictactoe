@@ -1,101 +1,40 @@
-import { calculateWinner } from "../utils/calculateWinner";
+import "./Board.css";
 import { Square } from "./Square";
 
 interface Props {
-  xIsNext: boolean;
-  squares: string[];
-  onPlay: (x: string[]) => void;
+  squares: (string | null)[];
+  onSquareClick: (idx: number) => void;
 }
 
-export const Board = ({ xIsNext, squares, onPlay }: Props) => {
-  const handleClick = (idx: number) => {
-    if (calculateWinner(squares) || squares[idx]) {
-      return;
-    }
-
-    const nextSquares = squares.slice();
-
-    if (xIsNext) {
-      nextSquares[idx] = "X";
-    } else {
-      nextSquares[idx] = "O";
-    }
-
-    onPlay(nextSquares);
-  };
-
-  const winner = calculateWinner(squares);
-  let status;
-  if (winner) {
-    status = "Winner: " + winner;
-  } else {
-    status = "Next player: " + (xIsNext ? "X" : "O");
-  }
+export const Board = ({ squares, onSquareClick }: Props): React.ReactNode => {
+  const renderSquare = (idx: number): React.ReactNode => (
+    <Square
+      value={squares[idx]}
+      onClick={() => {
+        if (!squares[idx]) {
+          onSquareClick(idx);
+        }
+      }}
+    />
+  );
 
   return (
     <>
-      <div className="status">{status}</div>
-
       <div className="board">
         <div className="board-row">
-          <Square
-            value={squares[0]}
-            onSquareClick={() => {
-              handleClick(0);
-            }}
-          />
-          <Square
-            value={squares[1]}
-            onSquareClick={() => {
-              handleClick(1);
-            }}
-          />
-          <Square
-            value={squares[2]}
-            onSquareClick={() => {
-              handleClick(2);
-            }}
-          />
+          {renderSquare(0)}
+          {renderSquare(1)}
+          {renderSquare(2)}
         </div>
         <div className="board-row">
-          <Square
-            value={squares[3]}
-            onSquareClick={() => {
-              handleClick(3);
-            }}
-          />
-          <Square
-            value={squares[4]}
-            onSquareClick={() => {
-              handleClick(4);
-            }}
-          />
-          <Square
-            value={squares[5]}
-            onSquareClick={() => {
-              handleClick(5);
-            }}
-          />
+          {renderSquare(3)}
+          {renderSquare(4)}
+          {renderSquare(5)}
         </div>
         <div className="board-row">
-          <Square
-            value={squares[6]}
-            onSquareClick={() => {
-              handleClick(6);
-            }}
-          />
-          <Square
-            value={squares[7]}
-            onSquareClick={() => {
-              handleClick(7);
-            }}
-          />
-          <Square
-            value={squares[8]}
-            onSquareClick={() => {
-              handleClick(8);
-            }}
-          />
+          {renderSquare(6)}
+          {renderSquare(7)}
+          {renderSquare(8)}
         </div>
       </div>
     </>

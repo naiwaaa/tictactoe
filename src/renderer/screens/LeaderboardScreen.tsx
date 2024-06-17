@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Leaderboard } from "../../types";
 import "./LeaderboardScreen.css";
 
 export const LeaderboardScreen = (): React.ReactNode => {

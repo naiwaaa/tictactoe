@@ -1,0 +1,28 @@
+.square {
+  cursor: pointer;
+  margin: 0.25rem;
+  outline: none;
+  border: 0px;
+  border-radius: 0.75rem;
+  background-color: #7dd3fc;
+  width: 90px;
+  height: 90px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 3rem;
+  text-align: center;
+}
+
+.square__X {
+  cursor: default;
+  background-color: #ef4444;
+}
+
+.square__O {
+  cursor: default;
+  background-color: #10b981;
+}
+
+.square__hover:hover {
+  background-color: #bae6fd;
+}

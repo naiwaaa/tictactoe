@@ -1,54 +1,118 @@
 import { useState } from "react";
+import { GameResult } from "../../types";
 import { Board } from "./Board";
+import "./Game.css";
 
-export const Game = (): JSX.Element => {
-  const [history, setHistory] = useState([Array(9).fill(null)]);
-  const [currentMove, setCurrentMove] = useState(0);
+interface Props {
+  player1: string | null;
+  player2: string | null;
+  onGameFinish: (xIsFirst: boolean, result: GameResult, moves: number[]) => void;
+}
 
-  const xIsNext = currentMove % 2 === 0;
-  const currentSquares = history[currentMove];
+const calculateWinner = (squares: (string | null)[]): GameResult | null => {
+  const lines = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
 
-  const handlePlay = (nextSquares) => {
-    const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
-    setHistory(nextHistory);
-    setCurrentMove(nextHistory.length - 1);
-  };
+  for (const line of lines) {
+    const [a, b, c] = line;
 
-  const jumpTo = (nextMove) => {
-    setCurrentMove(nextMove);
-  };
-
-  const moves = history.map((squares, move) => {
-    let description;
-    if (move > 0) {
-      description = `Go to move #${move}`;
-    } else {
-      description = "Go to game start";
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a] === "X" ? GameResult.XWin : GameResult.OWin;
     }
-    return (
-      <li key={move}>
-        <button
-          onClick={() => {
-            jumpTo(move);
-          }}>
-          {description}
-        </button>
-      </li>
-    );
-  });
+  }
+
+  for (const square of squares) {
+    if (!square) {
+      return null;
+    }
+  }
+
+  return GameResult.Draw;
+};
+
+export const Game = ({ player1, player2, onGameFinish }: Props): JSX.Element => {
+  const [squares, setSquares] = useState(Array<string | null>(9).fill(null));
+  const [moves, setMoves] = useState<number[]>([]);
+  const [xIsFirst, setXIsFirst] = useState(true);
+  const [resultMessage, setResultMessage] = useState("");
+  const [xIsNext, setXIsNext] = useState(xIsFirst);
+
+  const startNewGame = (): void => {
+    setResultMessage("");
+    setSquares(Array<string | null>(9).fill(null));
+    setMoves([]);
+    setXIsFirst(!xIsFirst);
+    setXIsNext(!xIsFirst);
+  };
+
+  const handleSquareClick = (idx: number): void => {
+    const newSquares = squares.slice();
+    newSquares[idx] = xIsNext ? "X" : "O";
+    const result = calculateWinner(newSquares);
+
+    setSquares(newSquares);
+    setMoves((oldMoves) => {
+      const newMoves = oldMoves.slice();
+      newMoves.push(idx);
+      return newMoves;
+    });
+
+    if (!result) {
+      setXIsNext(!xIsNext);
+      return;
+    }
+
+    switch (result) {
+      case GameResult.XWin:
+        console.log("x win");
+        setResultMessage(`${player1 ?? "Player 1"} won!`);
+        break;
+      case GameResult.OWin:
+        console.log("o win");
+        setResultMessage(`${player2 ?? "Player 2"} won!`);
+        break;
+      case GameResult.Draw:
+        console.log("draw");
+        setResultMessage("Draw!");
+        break;
+    }
+
+    onGameFinish(xIsFirst, result, moves);
+  };
 
   return (
     <div className="game">
-      <div className="game-board">
-        <Board
-          xIsNext={xIsNext}
-          squares={currentSquares}
-          onPlay={handlePlay}
-        />
+      <div
+        className={`game-result ${resultMessage.length > 0 ? "" : "game-result__hidden"}`}>
+        {resultMessage}
+        <button onClick={startNewGame}>Start new round!</button>
       </div>
-      <div className="game-info">
-        <ol>{moves}</ol>
+
+      <div className="game-state">
+        <div
+          className={`game-state-player ${xIsNext ? "game-state-player__active" : ""}`}>
+          <div className="game-state-player-symbol">X</div>
+          <div className="game-state-player-name">{player1 ?? "Player 1"}</div>
+        </div>
+        <div
+          className={`game-state-player ${!xIsNext ? "game-state-player__active" : ""}`}>
+          <div className="game-state-player-symbol">O</div>
+          <div className="game-state-player-name">{player2 ?? "Player 2"}</div>
+        </div>
       </div>
+
+      <Board
+        squares={squares}
+        onSquareClick={handleSquareClick}
+      />
     </div>
   );
 };

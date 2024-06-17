@@ -1,0 +1,9 @@
+.board {
+  width: fit-content;
+  height: fit-content;
+}
+
+.board-row {
+  display: flex;
+  flex-wrap: nowrap;
+}
