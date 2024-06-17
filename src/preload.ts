@@ -2,8 +2,13 @@ import { contextBridge, IpcRenderer, ipcRenderer } from "electron";
 import { Leaderboard, SavedGame } from "./types";
 
 const electronApiHandler = {
-  onRefreshGame: (callback: () => void): IpcRenderer =>
-    ipcRenderer.on("refresh-game", () => {
+  onCreateNewGame: (callback: () => void): IpcRenderer =>
+    ipcRenderer.on("new-game", () => {
+      callback();
+    }),
+
+  onRestartGame: (callback: () => void): IpcRenderer =>
+    ipcRenderer.on("restart-game", () => {
       callback();
     }),
 

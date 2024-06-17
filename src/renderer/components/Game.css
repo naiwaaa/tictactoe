@@ -19,7 +19,7 @@
   font-size: 1.125rem;
 
   & button {
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     padding: 0.25rem 0.75rem;
   }
 }

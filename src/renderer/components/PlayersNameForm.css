@@ -13,6 +13,7 @@
 
 .form-field-input {
   border-radius: 0.25rem;
+  padding: 0.25rem;
 }
 
 .form-submit {

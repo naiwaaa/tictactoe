@@ -55,15 +55,15 @@ export const Game = ({ player1, player2, onGameFinish }: Props): JSX.Element => 
 
   const handleSquareClick = (idx: number): void => {
     const newSquares = squares.slice();
+    const newMoves = moves.slice();
+
     newSquares[idx] = xIsNext ? "X" : "O";
-    const result = calculateWinner(newSquares);
+    newMoves.push(idx);
 
     setSquares(newSquares);
-    setMoves((oldMoves) => {
-      const newMoves = oldMoves.slice();
-      newMoves.push(idx);
-      return newMoves;
-    });
+    setMoves(newMoves);
+
+    const result = calculateWinner(newSquares);
 
     if (!result) {
       setXIsNext(!xIsNext);
@@ -85,7 +85,7 @@ export const Game = ({ player1, player2, onGameFinish }: Props): JSX.Element => 
         break;
     }
 
-    onGameFinish(xIsFirst, result, moves);
+    onGameFinish(xIsFirst, result, newMoves);
   };
 
   return (

@@ -13,7 +13,7 @@ export const createNewGame = (window: BrowserWindow | undefined): void => {
       })
       .then((response) => {
         if (response.response === 0) {
-          window.webContents.send("refresh-game");
+          window.webContents.send("new-game");
         }
       });
   }
@@ -32,7 +32,7 @@ export const restartCurrentGame = (window: BrowserWindow | undefined): void => {
       })
       .then((response) => {
         if (response.response === 0) {
-          window.webContents.send("refresh-game");
+          window.webContents.send("restart-game");
         }
       });
   }

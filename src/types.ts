@@ -20,6 +20,7 @@ export interface LeaderRecord {
   nWins: number;
   nDraws: number;
   nLosses: number;
+  winRate: number;
 }
 
 export type Leaderboard = LeaderRecord[];

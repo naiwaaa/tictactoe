@@ -28,7 +28,16 @@ try {
 }
 
 export const fetchLeaderboard = (): Leaderboard => {
-  return db.prepare<never[], LeaderRecord>("SELECT * FROM leaderboard").all();
+  const stmt = `
+  SELECT
+    id, player, nWins, nDraws, nLosses,
+    100*(nWins + 0.5 * nDraws)/(nWins + nDraws + nLosses) winRate
+  FROM leaderboard
+  ORDER BY winRate DESC`;
+
+  const result = db.prepare<never[], LeaderRecord>(stmt).all();
+
+  return result;
 };
 
 export const updateLeaderboard = (
@@ -61,7 +70,20 @@ export const updateLeaderboard = (
 };
 
 export const fetchSavedGames = (): SavedGame[] => {
-  return db.prepare<never[], SavedGame>("SELECT * FROM games").all();
+  const result = db
+    .prepare<never[], SavedGame>("SELECT * FROM games ORDER BY timestamp DESC")
+    .all()
+    .map((game) => ({
+      id: game.id,
+      player1: game.player1,
+      player2: game.player2,
+      xIsFirst: Boolean(game.xIsFirst),
+      result: game.result,
+      moves: JSON.parse(game.moves as string).map((move: string) => Number(move)),
+      timestamp: game.timestamp,
+    }));
+
+  return result;
 };
 
 export const saveGame = (game: Omit<SavedGame, "id">): void => {

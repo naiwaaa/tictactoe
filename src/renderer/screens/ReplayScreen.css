@@ -1,0 +1,52 @@
+.saved-games {
+  display: flex;
+
+  justify-content: space-between;
+  width: 100%;
+}
+
+.saved-games-nav {
+  display: flex;
+  row-gap: 0.5rem;
+  flex-direction: column;
+  overflow-y: hidden;
+}
+
+.saved-games-row {
+  cursor: pointer;
+  outline: none;
+  border: 0px;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.saved-games-row:hover {
+  background-color: #cbd5e1;
+}
+
+.saved-games-row__active {
+  background-color: #cbd5e1;
+}
+
+.saved-games-row-timestamp {
+  font-size: 0.75rem;
+}
+
+.saved-games-row-players {
+  font-size: 1rem;
+}
+
+.saved-games-state {
+  display: flex;
+  row-gap: 0.5rem;
+  flex-direction: column;
+}
+
+.saved-games-toolbar {
+  display: flex;
+  column-gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+}

@@ -17,7 +17,7 @@
     flex-shrink: 0;
     border-right: 1px solid;
     padding: 0.5rem;
-    width: 5rem;
+    width: 5.5rem;
   }
 
   &:hover {
@@ -32,6 +32,11 @@
 
 .leaderboard-row-player {
   padding: 0 0.25rem;
+}
+
+.leaderboard-row-winrate {
+  background-color: #bae6fd;
+  text-align: center;
 }
 
 .leaderboard-row-wins {
