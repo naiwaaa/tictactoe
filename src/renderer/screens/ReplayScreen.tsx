@@ -52,43 +52,47 @@ export const ReplayScreen = (): React.ReactNode => {
   };
 
   return (
-    <div className="saved-games">
-      <div className="saved-games-nav">
-        {savedGames.map((game, idx) => (
-          <button
-            className={`saved-games-row ${game.id === currentGame?.id ? "saved-games-row__active" : ""}`}
-            key={idx}
-            onClick={() => {
-              setGame(idx);
-            }}>
-            <div className="saved-games-row-timestamp">
-              {new Date(game.timestamp).toLocaleString()}
-            </div>
-            <div className="saved-games-row-players">
-              {game.player1} vs. {game.player2}
-            </div>
-          </button>
-        ))}
-      </div>
+    <>
+      <h1>Leaderboard</h1>
 
-      <div className="saved-games-state">
-        <div className="saved-games-toolbar">
-          {currentGame ? (
-            <div>
-              Move {currentMove + 1}/{currentGame.moves.length}
-            </div>
-          ) : undefined}
-          <ReplayController
-            onNextMove={handleOnNextMove}
-            onPreviousMove={handleOnPreviousMove}
+      <div className="saved-games">
+        <div className="saved-games-nav">
+          {savedGames.map((game, idx) => (
+            <button
+              className={`saved-games-row ${game.id === currentGame?.id ? "saved-games-row__active" : ""}`}
+              key={idx}
+              onClick={() => {
+                setGame(idx);
+              }}>
+              <div className="saved-games-row-timestamp">
+                {new Date(game.timestamp).toLocaleString()}
+              </div>
+              <div className="saved-games-row-players">
+                {game.player1} vs. {game.player2}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="saved-games-state">
+          <div className="saved-games-toolbar">
+            {currentGame ? (
+              <div>
+                Move {currentMove + 1}/{currentGame.moves.length}
+              </div>
+            ) : undefined}
+            <ReplayController
+              onNextMove={handleOnNextMove}
+              onPreviousMove={handleOnPreviousMove}
+            />
+          </div>
+          <Board
+            squares={squares}
+            // eslint-disable-next-line @typescript-eslint/no-empty-function
+            onSquareClick={() => {}}
           />
         </div>
-        <Board
-          squares={squares}
-          // eslint-disable-next-line @typescript-eslint/no-empty-function
-          onSquareClick={() => {}}
-        />
       </div>
-    </div>
+    </>
   );
 };

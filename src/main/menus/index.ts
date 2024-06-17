@@ -1,4 +1,4 @@
-import { Menu, MenuItem, MenuItemConstructorOptions } from "electron";
+import { BrowserWindow, Menu, MenuItem, MenuItemConstructorOptions } from "electron";
 
 import {
   createNewGame,
@@ -10,21 +10,21 @@ import { showAboutDialog } from "./actions/help";
 
 export const menu = new Menu();
 
-const menuItems: MenuItemConstructorOptions[] = [
+export const menuItems: MenuItemConstructorOptions[] = [
   {
     label: "&Game",
     submenu: [
       {
         label: "&New game",
         accelerator: "Ctrl+N",
-        click: (_, window): void => {
+        click: (_: unknown, window: BrowserWindow | undefined): void => {
           createNewGame(window);
         },
       },
       {
         label: "&Restart current game",
         accelerator: "Ctrl+R",
-        click: (_, window): void => {
+        click: (_: unknown, window: BrowserWindow | undefined): void => {
           restartCurrentGame(window);
         },
       },
@@ -34,14 +34,14 @@ const menuItems: MenuItemConstructorOptions[] = [
       {
         label: "&Leaderboard",
         accelerator: "Ctrl+L",
-        click: (_, window): void => {
+        click: (_: unknown, window: BrowserWindow | undefined): void => {
           openLeaderboard(window);
         },
       },
       {
         label: "Replay saved &games",
         accelerator: "Ctrl+G",
-        click: (_, window): void => {
+        click: (_: unknown, window: BrowserWindow | undefined): void => {
           replaySavedGames(window);
         },
       },

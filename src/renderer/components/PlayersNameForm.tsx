@@ -33,6 +33,8 @@ export const PlayersNameForm = ({ onSubmit }: Props): React.ReactNode => {
           <input
             className="form-field-input"
             name="player1-name"
+            title="Only alphabet characters, digits, and spaces are allowed."
+            pattern="[ a-zA-Z0-9]+"
             autoComplete="name"
             onChange={(e) => {
               setPlayer1(e.target.value);
@@ -49,6 +51,8 @@ export const PlayersNameForm = ({ onSubmit }: Props): React.ReactNode => {
           <input
             className="form-field-input"
             name="player2-name"
+            title="Only alphabet characters, digits, and spaces are allowed."
+            pattern="[ a-zA-Z0-9]+"
             onChange={(e) => {
               setPlayer2(e.target.value);
             }}
