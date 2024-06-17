@@ -1,5 +1,7 @@
 import { app, BrowserWindow, ipcMain, Menu } from "electron";
+
 import { SavedGame } from "../types";
+
 import {
   fetchLeaderboard,
   fetchSavedGames,

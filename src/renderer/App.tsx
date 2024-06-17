@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+
 import { GameScreen } from "./screens/GameScreen";
 import { LeaderboardScreen } from "./screens/LeaderboardScreen";
 import { ReplayScreen } from "./screens/ReplayScreen";

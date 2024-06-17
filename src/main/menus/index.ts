@@ -1,4 +1,5 @@
 import { Menu, MenuItem, MenuItemConstructorOptions } from "electron";
+
 import {
   createNewGame,
   openLeaderboard,

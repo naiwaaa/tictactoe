@@ -1,6 +1,9 @@
 import { useState } from "react";
+
 import { GameResult } from "../../types";
+
 import { Board } from "./Board";
+
 import "./Game.css";
 
 interface Props {

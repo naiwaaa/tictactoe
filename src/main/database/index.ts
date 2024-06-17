@@ -1,13 +1,13 @@
 import Database from "better-sqlite3";
-import { LeaderRecord, Leaderboard, SavedGame } from "../../types";
 
-export const db = new Database("./tictactoe.db");
+import type { Leaderboard, LeaderRecord, SavedGame } from "../../types";
+
+const db = new Database("./tictactoe.db");
 
 try {
   db.prepare("SELECT * FROM leaderboard").get();
 } catch (error) {
-  db.exec(
-    `
+  db.exec(`
     CREATE TABLE games (
       id          INTEGER PRIMARY KEY AUTOINCREMENT,
       player1     TEXT NOT NULL,
@@ -23,17 +23,16 @@ try {
       nWins       INTEGER NOT NULL,
       nDraws      INTEGER NOT NULL,
       nLosses     INTEGER NOT NULL
-    );`
-  );
+    );`);
 }
 
 export const fetchLeaderboard = (): Leaderboard => {
   const stmt = `
-  SELECT
-    id, player, nWins, nDraws, nLosses,
-    100*(nWins + 0.5 * nDraws)/(nWins + nDraws + nLosses) winRate
-  FROM leaderboard
-  ORDER BY winRate DESC`;
+    SELECT
+      id, player, nWins, nDraws, nLosses,
+      100*(nWins + 0.5 * nDraws)/(nWins + nDraws + nLosses) winRate
+    FROM leaderboard
+    ORDER BY winRate DESC`;
 
   const result = db.prepare<never[], LeaderRecord>(stmt).all();
 
@@ -71,7 +70,9 @@ export const updateLeaderboard = (
 
 export const fetchSavedGames = (): SavedGame[] => {
   const result = db
-    .prepare<never[], SavedGame>("SELECT * FROM games ORDER BY timestamp DESC")
+    .prepare<never[], Omit<SavedGame, "moves"> & { moves: string }>(
+      "SELECT * FROM games ORDER BY timestamp DESC"
+    )
     .all()
     .map((game) => ({
       id: game.id,
@@ -79,7 +80,7 @@ export const fetchSavedGames = (): SavedGame[] => {
       player2: game.player2,
       xIsFirst: Boolean(game.xIsFirst),
       result: game.result,
-      moves: JSON.parse(game.moves as string).map((move: string) => Number(move)),
+      moves: (JSON.parse(game.moves) as string[]).map((move: string) => Number(move)),
       timestamp: game.timestamp,
     }));
 

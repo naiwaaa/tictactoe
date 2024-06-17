@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import "./PlayersNameForm.css";
 
 interface Props {
@@ -17,7 +18,7 @@ export const PlayersNameForm = ({ onSubmit }: Props): React.ReactNode => {
 
   return (
     <>
-      <h1>Players' Name</h1>
+      <h1>Players&apos; Name</h1>
 
       <form
         className="form"

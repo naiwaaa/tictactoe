@@ -1,5 +1,6 @@
-import "./Board.css";
 import { Square } from "./Square";
+
+import "./Board.css";
 
 interface Props {
   squares: (string | null)[];

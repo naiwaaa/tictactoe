@@ -1,4 +1,5 @@
 import { contextBridge, IpcRenderer, ipcRenderer } from "electron";
+
 import { Leaderboard, SavedGame } from "./types";
 
 const electronApiHandler = {

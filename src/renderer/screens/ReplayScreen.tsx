@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+
 import { SavedGame } from "../../types";
 import { Board } from "../components/Board";
 import { ReplayController } from "../components/ReplayController";
+
 import "./ReplayScreen.css";
 
 export const ReplayScreen = (): React.ReactNode => {
@@ -83,6 +85,7 @@ export const ReplayScreen = (): React.ReactNode => {
         </div>
         <Board
           squares={squares}
+          // eslint-disable-next-line @typescript-eslint/no-empty-function
           onSquareClick={() => {}}
         />
       </div>
