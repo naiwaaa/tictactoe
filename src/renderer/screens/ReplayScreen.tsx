@@ -53,7 +53,7 @@ export const ReplayScreen = (): React.ReactNode => {
 
   return (
     <>
-      <h1>Leaderboard</h1>
+      <h1>Replay Saved Games</h1>
 
       <div className="saved-games">
         <div className="saved-games-nav">
